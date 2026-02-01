@@ -90,7 +90,7 @@
 </head>
 <body>
 
-<h1>Will you be my Valentine on 14th February?</h1>
+<h1 id="valentineMessage">Karu, will you be my Valentine?</h1>
 
 <div class="buttons">
   <button id="yesBtn">Yes</button>
@@ -108,29 +108,18 @@
   const yesBtn = document.getElementById('yesBtn');
   const bunnies = document.querySelector('.bunnies');
   const message = document.querySelector('.bunny-message');
+  const valentineMessage = document.getElementById('valentineMessage');
 
   // Initial position for No button
   noBtn.style.left = '220px';
   noBtn.style.top = '0px';
 
-  // Smooth No button movement
-  document.addEventListener('mousemove', (e) => {
-    const noRect = noBtn.getBoundingClientRect();
-    const distance = 100; // How far button moves from cursor
-    const xDiff = e.clientX - (noRect.left + noRect.width / 2);
-    const yDiff = e.clientY - (noRect.top + noRect.height / 2);
-    
-    if (Math.abs(xDiff) < distance && Math.abs(yDiff) < distance) {
-      let newX = noRect.left - xDiff / 1.5;
-      let newY = noRect.top - yDiff / 1.5;
-
-      // Keep button inside screen
-      newX = Math.min(window.innerWidth - noBtn.offsetWidth, Math.max(0, newX));
-      newY = Math.min(window.innerHeight - noBtn.offsetHeight, Math.max(0, newY));
-
-      noBtn.style.left = newX + 'px';
-      noBtn.style.top = newY + 'px';
-    }
+  // Smooth No button movement every time mouse hovers
+  noBtn.addEventListener('mouseover', () => {
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
   });
 
   // Yes button click event
@@ -142,13 +131,14 @@
       origin: { y: 0.6 }
     });
 
-    // Show bunnies and message
+    // Hide the question and buttons
+    valentineMessage.style.display = 'none';
+    yesBtn.style.display = 'none';
+    noBtn.style.display = 'none';
+
+    // Show bunnies and booked message
     bunnies.style.display = 'block';
     message.style.display = 'block';
-
-    // Disable buttons after clicking Yes
-    yesBtn.disabled = true;
-    noBtn.disabled = true;
   });
 
   // Floating hearts
@@ -171,4 +161,3 @@
 
 </body>
 </html>
-
